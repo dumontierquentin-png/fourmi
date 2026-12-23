@@ -1,0 +1,20 @@
+// Apparence
+const FO={mousse:['Mousse',{}],automne:['Automne',{'--filtre':'hue-rotate(-58deg) saturate(1.05)','--uni':'#7a4b1c'}],crepuscule:['Crépuscule',{'--filtre':'hue-rotate(150deg) saturate(.7) brightness(.72)','--uni':'#3a2f5c'}],brume:['Brume',{'--filtre':'saturate(.3) brightness(.95)','--uni':'#5b6656'}],uni:['Uni',{'--fond':'none','--bande':'none'}]};
+const CO=['#2f5a17','#1f5f78','#b3312b','#a63f73','#5d4a9c','#7a4a1c'],BU={verre:['Verre',''],couleur:['Couleur','*'],creme:['Crème','#f6efe2'],nuit:['Nuit','#101a0b']};
+const LD={fond:'mousse',coul:CO[0],bulle:'verre',fourmi:'1',tn:1,tb:1,ti:1};let rt='look',photo=null;try{photo=localStorage.getItem('fourmi-photo')}catch{}
+const sombre=c=>{const n=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*n[0]+.7152*n[1]+.0722*n[2]<.2};
+function setL(k,v){put('reglages','look',{...LD,...S.reglages.look,[k]:v})}
+function look(){const L={...LD,...S.reglages.look},R=document.documentElement.style,f=L.fond==='photo'&&!photo?'mousse':L.fond,co=hex(L.coul,CO[0]);
+ ['--filtre','--uni','--fond','--bande','--ft'].forEach(k=>R.removeProperty(k));const V=f==='photo'?{'--fond':`url("${photo}")`,'--bande':`url("${photo}")`,'--ft':'cover'}:(FO[f]||FO.mousse)[1];for(const k in V)R.setProperty(k,V[k]);if(f==='uni')R.setProperty('--uni',co);
+ document.documentElement.classList.toggle('perso',f==='photo');document.documentElement.classList.toggle('sansfourmi',L.fourmi==='0');
+ R.setProperty('--mousse',co);R.setProperty('--on',sombre(co)?'#fff':'#1c2a14');const b=BU[L.bulle]?(BU[L.bulle][1]==='*'?co:BU[L.bulle][1]):hex(L.bulle,'');if(b){R.setProperty('--bulle',b);R.setProperty('--bon',sombre(b)?'#fff':'#1c2a14')}else{R.removeProperty('--bulle');R.removeProperty('--bon')}
+ const cl=(x,a,z)=>Math.min(z,Math.max(a,+x||1));R.setProperty('--tn',cl(L.tn,.85,1.35));R.setProperty('--ti',cl(L.ti,.7,1.5));TB=cl(L.tb,.6,1);for(const k of['tn','tb','ti'])if(document.activeElement!==$('r-'+k))$('r-'+k).value=L[k];size();
+ $('rl').hidden=rt!=='look';$('rs').hidden=rt!=='secu';$('rg').hidden=rt!=='logos';if(vue==='reglages')dLogos();document.querySelectorAll('[data-rt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.rt===rt));
+ const B=(k,v,t)=>`<button class="b" data-set="${k}" data-v="${v}" aria-pressed="${String(L[k])===v||(k==='fond'&&f===v)}">${t}</button>`;
+ $('rf').innerHTML=Object.entries(FO).map(([k,v])=>B('fond',k,v[0])).join('')+(photo?B('fond','photo','Ma photo'):'');
+ if(document.activeElement?.type!=='color'){$('rc').innerHTML=CO.map((c,i)=>`<button class="pa" style="background:${c}" data-set="coul" data-v="${c}" aria-pressed="${co===c}" aria-label="${['Mousse','Lac','Coquelicot','Framboise','Lavande','Écorce'][i]}"></button>`).join('')+`<input type="color" id="r-coul" value="${co}" aria-label="Autre couleur">`;
+ $('rb').innerHTML=Object.entries(BU).map(([k,v])=>B('bulle',k,v[0])).join('')+`<input type="color" id="r-bulle" value="${hex(L.bulle,'#16300c')}" aria-label="Autre couleur de bulle">`;for(const k of['coul','bulle'])$('r-'+k).onchange=e=>{e.target.blur();setL(k,e.target.value)}}
+ $('ra').innerHTML=B('fourmi','1','Visible')+B('fourmi','0','Cachée');secu()}
+for(const k of['tn','tb','ti']){$('r-'+k).oninput=()=>{if(k==='tb'){TB=+$('r-tb').value;size()}else document.documentElement.style.setProperty('--'+k,$('r-'+k).value)};$('r-'+k).onchange=()=>setL(k,+$('r-'+k).value)}
+$('rz').onclick=()=>{const o=S.reglages.look;if(put('reglages','look',null))say('Apparence remise à zéro.',o?()=>put('reglages','look',o):null)};
+$('rp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const i=await createImageBitmap(f),k=Math.min(1,1500/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.8);try{localStorage.setItem('fourmi-photo',photo)}catch{say('Photo trop lourde à garder : elle partira à la fermeture.')}setL('fond','photo')}catch{say("Cette image ne s'ouvre pas. Essaie en JPEG ou PNG.")}e.target.value=''};

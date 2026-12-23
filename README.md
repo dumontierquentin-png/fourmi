@@ -1,0 +1,7 @@
+# La fourmi du net
+
+Appli web pour préparer les vidéos d'une chaîne YouTube : projets, calendrier, Shorts, miniatures, tutos et réglages.
+
+- Aucune installation : ouvrir `index.html` depuis un hébergeur de pages statiques, comme GitHub Pages.
+- Les projets sont enregistrés dans le navigateur de l'appareil utilisé. Rien n'est envoyé ailleurs.
+- `js/` contient un fichier par partie de l'appli, `style.css` toute l'apparence.
