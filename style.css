@@ -110,6 +110,7 @@ dialog label{display:block;font-weight:600;margin-top:14px}dialog label>*{margin
 @media(max-width:760px){.kan.trois{grid-template-columns:minmax(0,1fr)}.tuiles{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
 /* Sauvegarde */
 #v-reglages .st{flex-wrap:wrap}#rv .soft{margin-top:10px}#rv label.b{display:inline-flex;align-items:center;position:relative;cursor:pointer}#rv label.b:focus-within{outline:3px solid #2b7fff;outline-offset:2px}#rv input{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0}#ech p,#sav p{margin-top:10px}
+#ver{margin-top:28px;text-align:center}
 /* Logos */
 .los{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin-top:20px}.lo{border:1.5px solid var(--line);border-radius:18px;padding:12px}.lo strong{display:block;margin:10px 0;overflow-wrap:anywhere}.lo .b{font-size:14px;padding:6px 14px}.fixe{border-color:transparent!important;background:var(--fill)!important;display:inline-flex;align-items:center}
 .damier{height:150px;border-radius:12px;display:grid;place-items:center;background:repeating-conic-gradient(#cfd8c4 0 25%,#eef2e8 0 50%) 0 0/22px 22px}.damier img{max-width:88%;max-height:130px}.bl{margin-top:16px;padding:4px 14px 14px;border-radius:16px;background:var(--fill)}.bl .pasl{margin-top:10px}

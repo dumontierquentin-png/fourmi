@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="La fourmi">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2f5a17">
-<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="style.css?v=0.8">
 <script>try{const v=JSON.parse(localStorage.getItem('fourmi-verrou')),t=+localStorage.getItem('fourmi-ok')||0;if(v&&!(v.min&&Date.now()-t<v.min*6e4))document.documentElement.classList.add('lk')}catch{}</script></head><body>
 
 <nav aria-label="Onglets"><div><b>La fourmi du net</b><a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</a><a href="#calendrier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Calendrier</a><a href="#projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v11h-4z"/></svg>Projets</a><a href="#shorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 9.500l3 2.500-3 2.500z"/></svg>Shorts</a><a href="#tutos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>Tutos</a><a href="#reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Réglages</a></div></nav>
@@ -90,7 +90,7 @@
 <div><h3>Recharger une sauvegarde</h3><label class="b">Choisir le fichier<input type="file" id="svf"></label><p class="soft">Elle remplace ce qui est dans l'appli. Je te montre ce qu'elle contient avant de toucher à quoi que ce soit.</p></div>
 <div><h3>Ce qui n'est pas dedans</h3><p class="soft">Ton code ou ton symbole de verrou, et les vidéos de l'atelier Shorts. Le fichier n'est pas protégé par un mot de passe : ne le donne pas à n'importe qui.</p></div></div>
 <div id="rs" class="set" hidden><div><h3>Verrou</h3><div class="ch" id="vm"></div><p id="ve2" class="soft" style="margin-top:10px"></p></div><div><h3>Redemander après</h3><select id="vd" aria-label="Délai du verrou"><option value="0">À chaque ouverture</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option><option value="240">4 heures</option><option value="1440">1 jour</option></select></div>
-<div><h3>Empreinte</h3><button class="b" id="vb">Activer l'empreinte ou le visage</button><p id="vbt" class="soft" style="margin-top:10px">En plus du code ou du symbole, si ton appareil le permet.</p></div><div><h3>Verrouiller maintenant</h3><button class="b" id="vn">Verrouiller</button><p class="soft" style="margin-top:10px">Le verrou cache l'appli sur cet appareil. La vraie protection des données, c'est le partage de la page et ton compte Claude.</p></div></div></div></section>
+<div><h3>Empreinte</h3><button class="b" id="vb">Activer l'empreinte ou le visage</button><p id="vbt" class="soft" style="margin-top:10px">En plus du code ou du symbole, si ton appareil le permet.</p></div><div><h3>Verrouiller maintenant</h3><button class="b" id="vn">Verrouiller</button><p class="soft" style="margin-top:10px">Le verrou cache l'appli sur cet appareil. La vraie protection des données, c'est le partage de la page et ton compte Claude.</p></div></div><p id="ver" class="soft"><small>Version 0.8</small></p></div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dh"><form id="df"><h2 id="dh"></h2><div id="dfs"></div><footer><button type="button" class="b" id="ddel">Supprimer</button><button type="button" class="b" id="dx">Annuler</button><button class="b p">Enregistrer</button></footer></form></dialog>
 <dialog id="imp" aria-labelledby="ih"><h2 id="ih">Importer ses vidéos</h2><p style="margin-top:10px">Une vidéo par ligne, la date puis le titre. Un fichier CSV exporté de YouTube Studio marche aussi.</p><label for="it">Liste<textarea id="it" rows="6" placeholder="12.10.2021 Les 5 ans de la fourmi"></textarea></label><label for="if">Ou un fichier CSV<input type="file" id="if" accept=".csv,.txt,text/csv"></label><p id="ir" class="soft" style="margin-top:10px"></p><footer><button class="b" id="ix">Annuler</button><button class="b p" id="io">Ajouter au calendrier</button></footer></dialog>
@@ -101,20 +101,20 @@
 <div id="demo" hidden><span>Exemples inventés, rien n'est gardé.</span><button id="dstop">Voir mes vraies données</button></div>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Annuler</button></div>
 <p id="etat"><small id="es">Chargement de tes données…</small></p>
-<!-- Changer ?v= à chaque mise en ligne : sinon un téléphone peut mélanger anciens et nouveaux fichiers -->
-<script src="js/donnees.js?v=20261223"></script>
-<script src="js/stockage.js?v=20261223"></script>
-<script src="js/fiches.js?v=20261223"></script>
-<script src="js/calendrier.js?v=20261223"></script>
-<script src="js/reglages.js?v=20261223"></script>
-<script src="js/verrou.js?v=20261223"></script>
-<script src="js/logos.js?v=20261223"></script>
-<script src="js/shorts.js?v=20261223"></script>
-<script src="js/miniatures.js?v=20261223"></script>
-<script src="js/vues.js?v=20261223"></script>
-<script src="js/glisser.js?v=20261223"></script>
-<script src="js/demo.js?v=20261223"></script>
-<script src="js/sauvegarde.js?v=20261223"></script>
-<script src="js/demarrage.js?v=20261223"></script>
-<script src="js/chargement.js?v=20261223"></script>
+<!-- Changer le numéro à chaque mise en ligne, dans les ?v= et dans « Version » en bas des Réglages : sinon un téléphone peut mélanger anciens et nouveaux fichiers -->
+<script src="js/donnees.js?v=0.8"></script>
+<script src="js/stockage.js?v=0.8"></script>
+<script src="js/fiches.js?v=0.8"></script>
+<script src="js/calendrier.js?v=0.8"></script>
+<script src="js/reglages.js?v=0.8"></script>
+<script src="js/verrou.js?v=0.8"></script>
+<script src="js/logos.js?v=0.8"></script>
+<script src="js/shorts.js?v=0.8"></script>
+<script src="js/miniatures.js?v=0.8"></script>
+<script src="js/vues.js?v=0.8"></script>
+<script src="js/glisser.js?v=0.8"></script>
+<script src="js/demo.js?v=0.8"></script>
+<script src="js/sauvegarde.js?v=0.8"></script>
+<script src="js/demarrage.js?v=0.8"></script>
+<script src="js/chargement.js?v=0.8"></script>
 </body></html>
