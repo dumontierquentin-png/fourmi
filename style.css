@@ -118,3 +118,6 @@ body:has(#v-accueil:not([hidden])>#maj:not([hidden])) #toast{bottom:200px}body:h
 /* Logos */
 .los{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin-top:20px}.lo{border:1.5px solid var(--line);border-radius:18px;padding:12px}.lo strong{display:block;margin:10px 0;overflow-wrap:anywhere}.lo .b{font-size:14px;padding:6px 14px}.fixe{border-color:transparent!important;background:var(--fill)!important;display:inline-flex;align-items:center}
 .damier{height:150px;border-radius:12px;display:grid;place-items:center;background:repeating-conic-gradient(#cfd8c4 0 25%,#eef2e8 0 50%) 0 0/22px 22px}.damier img{max-width:88%;max-height:130px}.bl{margin-top:16px;padding:4px 14px 14px;border-radius:16px;background:var(--fill)}.bl .pasl{margin-top:10px}
+/* Envoi en direct vers l'autre appareil */
+#daz{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:28px}#daz[hidden]{display:none}#rd h3{margin-bottom:10px}#rd .soft{margin-top:10px}#rec p{margin-top:10px}#dan{margin-top:24px}
+#dfo{display:flex;flex-wrap:wrap;gap:10px}#dfo input{flex:1 1 220px;min-width:0;text-transform:uppercase}#dfo input::placeholder{text-transform:none}#dcd{font:600 32px/1.2 Fredoka,Figtree,sans-serif;letter-spacing:.06em;user-select:all}
