@@ -13,3 +13,5 @@ const slow=setTimeout(local,10000);
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>dk?{dk,v:{...vals(),...(dk.c==='projets'&&$('f-sub').value==='+'?{subn:$('f-subn').value}:{})}}:{});
 hot?.ready?.(s=>{if(s?.dk)fiche(s.dk.c,s.dk.id,s.v)});
+// Demande au navigateur de ne pas effacer les projets tout seul
+if(!window.claude)navigator.storage?.persist?.().catch(()=>{});

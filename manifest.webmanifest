@@ -1,0 +1,17 @@
+{
+  "id": "/fourmi/",
+  "name": "La fourmi du net",
+  "short_name": "La fourmi",
+  "description": "Projets, calendrier, Shorts et miniatures de la chaîne.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2f5a17",
+  "theme_color": "#2f5a17",
+  "icons": [
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone-pleine-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
